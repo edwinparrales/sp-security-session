@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+<form  id="loginForm">
+    <input type="text" name="username" id="user">
+    <input type="text" name="password" id="pass">
+    <button type="submit" id="">Login</button>
+
+
+</form>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+<script>
+    $("#loginForm").submit(function(e){
+        e.preventDefault();
+
+        $.ajax({
+            url: "/api/public/login",
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+                username: $("#user").val(),
+                password: $("#pass").val()
+            }),
+            success: () => window.location.href = "/dashboard/index.html",
+            error: () => alert("Credenciales inválidas")
+        });
+    });
+</script>
+</body>
+</html>
